@@ -22,8 +22,68 @@
 # https://llvm.org/docs/AMDGPUUsage.html#processors
 
 
-# Settings for GPU Radeon RX 6900 XT.
-HSA_OVERRIDE_GFX_VERSION=10.3.0
+# Settings for GPU Radeon RX 6900 XT (RDNA2, gfx1030)
+# ---------------------------------------------------
 
-# Disable use of hipBLASLt in Pytorch (does not support GPU architecture gfx1030).
+# Force the gfx1030 architecture in ROCm runtime:
+# use only if the architecture is not recognized.
+#HSA_OVERRIDE_GFX_VERSION=10.3.0
+
+# Safety belt: ensure rocBLAS will use the Tensile backend and not
+# hipBLASLt. RDNA2 has no WMMA (Wave Matrix Multiply-Accumulate) or
+# MFMA (Matrix Fused Multiply-Add) matrix core. The hipBLASLt library
+# is specifically designed for these hardware units. NOTE: the open
+# source community is working on integrating support for gfx1030 into
+# hipBLASLt (see https://github.com/ROCm/rocm-libraries/issues/14838).
+ROCBLAS_USE_HIPBLASLT=0
+
+# Same as above, for PyTorch's own BLAS backend selection.
 TORCH_BLAS_PREFER_HIPBLASLT=0
+
+# MIOpen convolution solver selection: MIOpen is the ROCm library for
+# convolutions (i.e. the equivalent of cuDNN) and affects VAE, UNet,
+# ControlNet, upscalers; transformer/attention/linear layers go through
+# rocBLAS and are unaffected.
+#
+# For each convolution configuration (shape, dtype, layout, direction)
+# MIOpen must pick one solver among many. MIOPEN_FIND_MODE controls how:
+#
+#   NORMAL         Benchmarks all applicable solvers and picks the
+#                  fastest. Slowest on first use of a new shape, best
+#                  steady-state speed.
+#
+#   FAST           No benchmarking: uses the system Find-DB or a heuristic.
+#                  Shortest stalls, but the chosen solver may be suboptimal.
+#
+#   HYBRID         Uses the Find-DB if an entry exists, otherwise runs a full
+#                  find.
+#
+#   DYNAMIC_HYBRID Like HYBRID, but only considers "dynamic" solvers (no
+#                  per-shape compilation). This is MIOpen's default.
+#
+# The system Find-DB is read-only and shipped with the package; unfortunately
+# /usr/share/miopen/db/gfx1030_36*.txt does not match my GPU (gfx1030_40*.txt)
+# so the Find-DB is not used. NORMAL is chosen here because only a few fixed
+# resolutions are used: the find cost is paid once per configuration, then the
+# result is cached and reused in all later runs (including after restarts).
+#
+# Results are stored in (user-level, writable, must persist across runs):
+#
+#   ~/.config/miopen/   User Find-DB / Perf-DB: the solver choices found
+#   ~/.cache/miopen/    Compiled kernel binaries (kernel cache)
+#
+# These locations can be overridden with MIOPEN_USER_DB_PATH (find/perf DBs)
+# and MIOPEN_CUSTOM_CACHE_DIR (kernel cache). Should be done for each user,
+# and it is useful when using containers or ephemeral venvs.
+MIOPEN_FIND_MODE=NORMAL
+
+# Enable auto-tuning for matrix multiplication kernels to boost
+# generation speed after initial warmup (adds brief warmup delay).
+# Gains are modest on RDNA2. After tuning your usual shapes, set
+# PYTORCH_TUNABLEOP_TUNING=0 to only reuse the saved results.
+PYTORCH_TUNABLEOP_ENABLED=1
+
+# Workaround for GPU hangs or memory faults during RAM-to-VRAM
+# transfers: disables SDMA engines and uses blit kernels instead.
+# Disabled by default, uncomment only if you experience crashes.
+#HSA_ENABLE_SDMA=0

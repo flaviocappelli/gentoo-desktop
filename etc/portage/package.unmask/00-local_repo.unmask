@@ -1,0 +1,7 @@
+# by F.C.
+#
+# Unmask required masked packages (local repository).
+
+# Removed from portage and masked. See
+# https://bugs.kde.org/show_bug.cgi?id=508169
+kde-misc/kio-gdrive

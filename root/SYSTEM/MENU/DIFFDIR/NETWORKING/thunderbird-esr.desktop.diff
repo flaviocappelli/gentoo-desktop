@@ -1,5 +1,5 @@
---- /usr/share/applications/thunderbird-esr.desktop	2024-11-29 22:19:21.198330911 +0100
-+++ ./thunderbird-esr.desktop	2024-11-29 22:21:31.114766804 +0100
+--- /usr/share/applications/thunderbird-esr.desktop	2026-11-30 10:12:37.003132105 +0100
++++ ./thunderbird-esr.desktop	2026-11-30 10:17:19.693614001 +0100
 @@ -1,17 +1,20 @@
  [Desktop Entry]
 -Name=Mozilla Thunderbird
@@ -13,7 +13,7 @@
  Type=Application
 -MimeType=message/rfc822;text/calendar;x-scheme-handler/mailto;
 -Categories=Network;Email;Calendar;
--Keywords=email;messages;calendar
+-Keywords=mail;messages;calendar
 +MimeType=application/x-xpinstall;message/rfc822;text/calendar;x-scheme-handler/mailto;x-scheme-handler/mid;x-scheme-handler/webcal;
 +Categories=Network;
 +Keywords=Email;E-mail;Newsgroup;Feed;RSS;messages;calendar

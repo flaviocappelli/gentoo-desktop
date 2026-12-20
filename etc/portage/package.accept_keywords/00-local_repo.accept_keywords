@@ -125,3 +125,7 @@ sci-misc/stable-diffusion-cpp::local
 # (local with Ollama, or online services).
 kde-misc/kaichat::local
 dev-libs/ktextaddons::local
+
+# Removed from portage and masked. See
+# https://bugs.kde.org/show_bug.cgi?id=508169
+kde-misc/kio-gdrive::local

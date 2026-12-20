@@ -63,6 +63,7 @@ dev-python/comfyui-workflow-templates-json::stuff
 dev-python/comfyui-workflow-templates-media-api::stuff
 dev-python/comfyui-workflow-templates-media-assets01::stuff
 dev-python/comfyui-workflow-templates-media-assets02::stuff
+dev-python/comfyui-workflow-templates-media-assets03::stuff
 dev-python/comfyui-workflow-templates-media-image::stuff
 dev-python/comfyui-workflow-templates-media-other::stuff
 dev-python/comfyui-workflow-templates-media-video::stuff
@@ -77,6 +78,7 @@ sci-ml/FP16::gentoo
 sci-ml/hf_xet::stuff
 sci-ml/huggingface_hub::stuff
 sci-ml/ideep::gentoo
+sci-ml/kernels::gentoo
 sci-ml/pytorch::stuff
 sci-ml/safetensors::gentoo
 sci-ml/sentencepiece::stuff

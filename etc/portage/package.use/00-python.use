@@ -109,6 +109,7 @@ dev-python/truststore               python_targets_python3_13 python_targets_pyt
 dev-python/typing-extensions        python_targets_python3_13 python_targets_python3_12
 dev-python/uc-micro-py              python_targets_python3_13 python_targets_python3_12
 dev-python/urllib3                  python_targets_python3_13 python_targets_python3_12
+dev-python/uv-build                 python_targets_python3_13 python_targets_python3_12
 dev-python/vcs-versioning           python_targets_python3_13 python_targets_python3_12
 dev-python/wheel                    python_targets_python3_13 python_targets_python3_12
 
@@ -117,6 +118,7 @@ dev-python/wheel                    python_targets_python3_13 python_targets_pyt
 #-----------------------------------------------------------------------------------------------------------
 media-gfx/comfyui                                    -python_single_target_* python_single_target_python3_13
 dev-python/comfy-angle-bin                           -python_single_target_* python_single_target_python3_13
+dev-python/comfy-kitchen-bin                         -python_single_target_* python_single_target_python3_13
 dev-python/comfyui-frontend-package                  -python_single_target_* python_single_target_python3_13
 dev-python/comfyui-embedded-docs                     -python_single_target_* python_single_target_python3_13
 dev-python/comfyui-workflow-templates                -python_single_target_* python_single_target_python3_13
@@ -125,6 +127,7 @@ dev-python/comfyui-workflow-templates-json           -python_single_target_* pyt
 dev-python/comfyui-workflow-templates-media-api      -python_single_target_* python_single_target_python3_13
 dev-python/comfyui-workflow-templates-media-assets01 -python_single_target_* python_single_target_python3_13
 dev-python/comfyui-workflow-templates-media-assets02 -python_single_target_* python_single_target_python3_13
+dev-python/comfyui-workflow-templates-media-assets03 -python_single_target_* python_single_target_python3_13
 dev-python/comfyui-workflow-templates-media-image    -python_single_target_* python_single_target_python3_13
 dev-python/comfyui-workflow-templates-media-other    -python_single_target_* python_single_target_python3_13
 dev-python/comfyui-workflow-templates-media-video    -python_single_target_* python_single_target_python3_13
@@ -132,6 +135,7 @@ dev-python/kornia                                    -python_single_target_* pyt
 dev-python/spandrel                                  -python_single_target_* python_single_target_python3_13
 dev-python/torchsde                                  -python_single_target_* python_single_target_python3_13
 sci-ml/caffe2                                        -python_single_target_* python_single_target_python3_13
+sci-ml/kernels                                       -python_single_target_* python_single_target_python3_13
 sci-ml/huggingface_hub                               -python_single_target_* python_single_target_python3_13
 sci-ml/pytorch                                       -python_single_target_* python_single_target_python3_13
 sci-ml/torchvision                                   -python_single_target_* python_single_target_python3_13
@@ -151,6 +155,7 @@ dev-python/beniget                                   python_targets_python3_13
 dev-python/blake3                                    python_targets_python3_13
 dev-python/brotlicffi                                python_targets_python3_13
 dev-python/cffi                                      python_targets_python3_13
+dev-python/clang                                     python_targets_python3_13
 dev-python/click                                     python_targets_python3_13
 dev-python/comfy-aimdo-bin                           python_targets_python3_13
 dev-python/comfy-kitchen-bin                         python_targets_python3_13

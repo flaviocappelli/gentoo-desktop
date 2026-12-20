@@ -1,5 +1,5 @@
---- /usr/share/applications/texstudio.desktop	2024-08-03 17:09:44.859141110 +0200
-+++ ./texstudio.desktop	2024-08-03 17:40:30.167013427 +0200
+--- /usr/share/applications/texstudio.desktop	2026-12-01 20:19:57.624239994 +0100
++++ ./texstudio.desktop	2026-12-01 20:27:54.275926457 +0100
 @@ -1,11 +1,13 @@
  [Desktop Entry]
  Name=TeXstudio
@@ -11,9 +11,9 @@
  Type=Application
  MimeType=text/x-tex;
 -Categories=Office;Publishing;Qt;X-SuSE-Core-Office;X-Mandriva-Office-Publishing;X-Misc;
--Keywords=LaTeX;TeX;editor;
+-Keywords=tex;pdflatex;xelatex;lualatex;context;bibtex;
 -StartupNotify=false
 +Categories=Office;
-+Keywords=WYSIWYG;WYSIWYM;TeX;GUI;frontend;documents;
-+Keywords[it]=WYSIWYG;WYSIWYM;TeX;GUI;frontend;documenti;
++Keywords=WYSIWYG;WYSIWYM;TeX;GUI;frontend;documents;LuaTeX;LuaLaTeX;
++Keywords[it]=WYSIWYG;WYSIWYM;TeX;GUI;frontend;documenti;LuaTex;LuaLaTeX;
 +StartupNotify=true

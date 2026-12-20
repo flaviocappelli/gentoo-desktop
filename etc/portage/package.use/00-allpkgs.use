@@ -279,6 +279,7 @@ dev-qt/qt5compat                    qml                   # Many Qt6 packages ne
 dev-qt/qtbase                       -mysql                # MySQL/MariaDB support not required (see also 'kde-apps/akonadi' below).
 dev-qt/qtbase                       gui widgets xml       # Required by dev-qt/qtbase and other Qt6 packages.
 dev-qt/qtbase                       icu                   # Required by dev-qt/qt5compat, kde-frameworks/kcoreaddons.
+dev-qt/qtbase                       sctp                  # Add support for Stream Control Transmission Protocol (i.e. QSctpServer & QSctpSocket).
 dev-qt/qtcharts                     qml                   # Required by kde-misc/kweather.
 dev-qt/qtdeclarative                widgets               # Required by many packages (see "equery depends dev-qt/qtdeclarative").
 dev-qt/qtimageformats               mng                   # Required by app-editors/qxmledit.
