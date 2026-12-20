@@ -5,7 +5,7 @@
 # updated versions of most Qt5 packages (it does not provide
 # dev-qt/qt-docs:5, so I have to store it in my local repo).
 
-#dev-qt/linguist-tools:5::stuff
+dev-qt/linguist-tools:5::stuff
 dev-qt/qt-docs:5::local
 dev-qt/qtconcurrent:5::stuff
 dev-qt/qtcore:5::stuff
@@ -28,4 +28,4 @@ dev-qt/qtwayland:5::stuff
 #dev-qt/qtwebchannel:5::stuff
 dev-qt/qtwidgets:5::stuff
 dev-qt/qtx11extras:5::stuff
-#dev-qt/qtxml:5::stuff
+dev-qt/qtxml:5::stuff

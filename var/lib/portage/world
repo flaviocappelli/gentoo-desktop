@@ -84,12 +84,15 @@ dev-python/cupy
 dev-python/ollama
 dev-python/pip
 dev-python/uv
+dev-qt/linguist-tools:5
 dev-qt/qt-docs
 dev-qt/qt-docs:5
 dev-qt/qt3d
+dev-qt/qtcanvaspainter
 dev-qt/qtcharts
 dev-qt/qtconcurrent:5
 dev-qt/qtlocation
+dev-qt/qtnetwork:5
 dev-qt/qtopengl:5
 dev-qt/qtscxml
 dev-qt/qtserialbus
@@ -114,12 +117,12 @@ dev-util/meld
 dev-util/pahole
 dev-util/rocminfo
 dev-util/seer
+dev-util/sh
 dev-util/shellcheck-bin
 dev-util/sysprof
 dev-util/vulkan-tools
 dev-vcs/cvs
 dev-vcs/git
-dev-vcs/git-filter-repo
 dev-vcs/git-flow
 dev-vcs/mercurial
 dev-vcs/qgit
@@ -324,7 +327,6 @@ sys-process/parallel
 virtual/linux-sources
 www-client/falkon
 www-client/firefox
-www-client/opera
 www-client/uget
 www-client/ungoogled-chromium-bin
 www-client/vivaldi
