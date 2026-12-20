@@ -444,11 +444,11 @@ cleanup_on_exit()
 
     (( GU_JOB_INTERRUPTED )) && printf '\n'
 
-    # Reset the EXIT trap (no re-entry), but IGNORE INT/TERM/HUP instead
+    # Reset the EXIT trap (no re-entry), but ignore HUP/INT/QUIT/TERM instead
     # of resetting them: a second signal arriving while the child is being
     # terminated would otherwise kill the script and orphan the child.
     trap - EXIT
-    trap '' INT TERM HUP
+    trap '' HUP INT QUIT TERM
 
     # Terminate the child, if any.
     terminate_active_command
@@ -739,7 +739,19 @@ run_managed()
     # descriptor). Also, explicitly preserve the parent's stdin
     # (without such redirection, Bash would connect stdin of the
     # async commands to /dev/null and emerge --ask will fail).
-    "$@" <&0 &
+    #
+    # The command runs in a subshell that first restores SIGINT and
+    # SIGQUIT: when job control is off (as in any script), Bash starts
+    # async commands with these signals ignored, and the ignore state
+    # is inherited across exec by the command and all its descendants
+    # (Ctrl-C and Ctrl-\ would not reach emerge or its children). The
+    # script's own traps are not affected: the subshell is a separate
+    # process, and traps that run commands are already reset there.
+    # Signals ignored when the script itself started (e.g. HUP under
+    # nohup) cannot be reset by Bash and stay ignored, as intended.
+    # 'exec' replaces the subshell with the command in the same process,
+    # so $! is the PID of the command itself (see GU_ACTIVE_CHILD_PID).
+    ( trap - INT QUIT; exec "$@" ) <&0 &
 
     # Save the PID of the child.
     GU_ACTIVE_CHILD_PID=$!
@@ -1197,9 +1209,10 @@ fi
 # Install signal handlers and EXIT trap.
 # Previous failures do not require cleanups.
 trap 'cleanup_on_exit' EXIT
-trap 'GU_JOB_INTERRUPTED=1; exit 130' INT
-trap 'GU_JOB_INTERRUPTED=1; exit 143' TERM
 trap 'GU_JOB_INTERRUPTED=1; exit 129' HUP
+trap 'GU_JOB_INTERRUPTED=1; exit 130' INT
+trap 'GU_JOB_INTERRUPTED=1; exit 131' QUIT
+trap 'GU_JOB_INTERRUPTED=1; exit 143' TERM
 
 
 
@@ -1389,6 +1402,25 @@ else
         fatal_error 'Redirection to pipe or file is permitted only in pretend mode (-p)'
     fi
 fi
+# Disable the emerge spinner (workaround for a Portage bug that
+# may deadlock emerge while calculating dependencies, see below).
+#
+# In recent Portage the spinner runs in a separate thread, which keeps
+# writing to sys.stdout (_SpinnerDriver, _emerge/stdout_spinner.py).
+# When the metadata cache must be regenerated (e.g. after a sync, for
+# overlays without metadata/md5-cache), the main thread forks a child
+# for each metadata phase, using multiprocessing with the 'fork' start
+# method (EbuildMetadataPhase -> async_check_locale). If the fork
+# happens while the spinner thread holds the internal lock of the
+# sys.stdout buffer, the child inherits that lock already taken, but
+# not the thread that would release it. The child then flushes stdout
+# at startup and waits for the lock forever, while emerge waits for
+# the child forever: the spinner keeps spinning, nothing else happens.
+# This is a timing race, so it is rare (about once every 6-10 thousand
+# forks here), but it showed up after syncs every few weeks. With
+# --nospinner there is no second thread, so the race cannot happen.
+# Remove this option when the bug is fixed upstream (bug 987324).
+GU_EMERGE_OPTIONS+=('--nospinner')
 
 # Check if the packages are installed from a binary repo and more specifically from a
 # network folder (shared by a Gentoo binhost); if so, and such folder is not mounted on
@@ -1511,8 +1543,8 @@ if (( ! GU_SKIP_BROKEN_CHECK )); then
     fi
     printf '\n'
     # shellcheck disable=SC2310 # Failures handled.
-    if ! run_managed revdep-rebuild; then
-        fatal_error "Command 'revdep-rebuild' failed"
+    if ! run_managed revdep-rebuild -i; then
+        fatal_error "Command 'revdep-rebuild -i' failed"
     fi
     printf '\n\n'
 fi
