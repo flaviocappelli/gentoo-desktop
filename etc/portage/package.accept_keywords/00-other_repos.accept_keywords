@@ -64,6 +64,7 @@ dev-python/comfyui-workflow-templates-media-api::stuff
 dev-python/comfyui-workflow-templates-media-assets01::stuff
 dev-python/comfyui-workflow-templates-media-assets02::stuff
 dev-python/comfyui-workflow-templates-media-assets03::stuff
+dev-python/comfyui-workflow-templates-media-assets04::stuff
 dev-python/comfyui-workflow-templates-media-image::stuff
 dev-python/comfyui-workflow-templates-media-other::stuff
 dev-python/comfyui-workflow-templates-media-video::stuff

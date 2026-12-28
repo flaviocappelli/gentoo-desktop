@@ -742,6 +742,7 @@ x11-base/xwayland                   libei                 # Required by kde-plas
 x11-drivers/xf86-video-intel        uxa                   # Enable UMA Acceleration Architecture.
 ##x11-drivers/xf86-video-qxl        xspice                # Include Xspice, a standard X server that is also a Spice server (for QEMU/KVM guest).
 
+x11-libs/wxGTK                      curl                  # Required by sci-mathematics/wxmaxima.
 x11-libs/wxGTK                      gstreamer             # Required by dev-python/wxpython.
 x11-libs/wxGTK                      webkit                # Required by media-gfx/prusaslicer.
 x11-libs/vte                        icu                   # Re-enable flag +ICU (see the ebuild).

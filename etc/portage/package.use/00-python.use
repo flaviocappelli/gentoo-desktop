@@ -55,11 +55,6 @@
 # See https://bugs.gentoo.org/972709  (Python 3.14 tracker)
 #     https://bugs.gentoo.org/941893  (Python 3.13 tracker)
 
-# Lilypond 2.24.x
-# See https://bugs.gentoo.org/974010
-# -----------------------------------------------------------------
-media-sound/lilypond                python_single_target_python3_13
-
 # PIP virtual environments dependencies (for Python 3.13 and 3.12).
 # -------------------------------------------------------------------------------------
 dev-python/pip                      python_targets_python3_13 python_targets_python3_12
@@ -128,6 +123,7 @@ dev-python/comfyui-workflow-templates-media-api      -python_single_target_* pyt
 dev-python/comfyui-workflow-templates-media-assets01 -python_single_target_* python_single_target_python3_13
 dev-python/comfyui-workflow-templates-media-assets02 -python_single_target_* python_single_target_python3_13
 dev-python/comfyui-workflow-templates-media-assets03 -python_single_target_* python_single_target_python3_13
+dev-python/comfyui-workflow-templates-media-assets04 -python_single_target_* python_single_target_python3_13
 dev-python/comfyui-workflow-templates-media-image    -python_single_target_* python_single_target_python3_13
 dev-python/comfyui-workflow-templates-media-other    -python_single_target_* python_single_target_python3_13
 dev-python/comfyui-workflow-templates-media-video    -python_single_target_* python_single_target_python3_13

@@ -3,11 +3,17 @@
 # Ebuilds from the gentoo official repository.
 # NOTE: sign ~ (tilde) let in -r# package revisions.
 
+# RASdaemon < 0.8.5 does not support tracefs mounted
+# at /sys/kernel/tracing, but only the deprecated path
+# /sys/kernel/debug/tracing, that is disabled in my
+# kernel config. 0.8.5+ adds support for such new path.
+# This daemon can collect and save AMD MCE/SMCA and RAS
+# events (Reliability, Availability, Serviceability) and
+# can potentially help in diagnosing hardware errors.
+app-admin/rasdaemon::gentoo
+
 # SpeedCruch calculator is back with Qt6 support!
 sci-calculators/speedcrunch::gentoo
-
-# Reenable the Google Drive KIO service.
-kde-misc/kio-gdrive::gentoo
 
 # Hex editor integrated in KDE/PLASMA6 (stable
 # version has been masked due to KF5 removal).
