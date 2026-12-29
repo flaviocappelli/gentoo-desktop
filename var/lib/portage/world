@@ -101,6 +101,7 @@ dev-qt/qtsvg:5
 dev-qt/qtwebview
 dev-util/bindgen
 dev-util/ccache
+dev-util/claude-code
 dev-util/clazy
 dev-util/clinfo
 dev-util/cloc
